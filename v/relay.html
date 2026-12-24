@@ -1,0 +1,11 @@
+<!doctype html><meta charset="utf-8"><title>relay</title>
+<script>
+(async()=>{
+  const p=new URLSearchParams(location.search).get('p')||'';
+  if(!/^[0-9a-f]{7,40}\/v\/[\w.-]+$/.test(p)) throw new Error('bad path');
+  const r=await fetch('https://raw.githubusercontent.com/huzhu327-lgtm/ck-media/'+p);
+  if(!r.ok) throw new Error('http '+r.status);
+  const b=await r.arrayBuffer();
+  parent.postMessage({ck:1,buf:b},'*',[b]);
+})().catch(e=>parent.postMessage({ck:1,err:String(e)},'*'));
+</script>
